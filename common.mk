@@ -179,6 +179,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     fstab.default \
     fstab.default.vendor_ramdisk \
+    fstab.zram \
     init.class_main.sh \
     init.kernel.post_boot-taro \
     init.kernel.post_boot-cape \
