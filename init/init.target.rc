@@ -130,12 +130,6 @@ on charger
     start vendor.power_off_alarm
     write /sys/kernel/cnss/charger_mode 1
 
-#service vendor.lowi /vendor/bin/sscrpcd
-#   class core
-#   user system
-#   group system wakelock
-#   capabilities BLOCK_SUSPEND
-
 #pd-mapper
 service vendor.pd_mapper /vendor/bin/pd-mapper
     class core
@@ -159,10 +153,6 @@ service vendor.mdm_helper /vendor/bin/mdm_helper
     class core
     group system wakelock
     disabled
-
-service vendor.mdm_launcher /vendor/bin/sh /vendor/bin/init.mdm.sh
-    class core
-    oneshot
 
 on property:init.svc.vendor.per_mgr=running
     start vendor.per_proxy
