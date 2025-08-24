@@ -168,6 +168,9 @@ vendor/lib64/libsdsprpc.so
 # Charger
 vendor/etc/charger_fw_fstab.qti
 
+# Charger config - from dodge 11.F.80
+odm/firmware/fastchg/charge_time_config.csv|f74d05d46dd9579ea7d169be66f4e8196bbf7a82
+
 # CNE
 vendor/app/CACertService/CACertService.apk
 vendor/app/CneApp/CneApp.apk;REQUIRED=CneApp.libvndfwk_detect_jni.qti_vendor_symlink
