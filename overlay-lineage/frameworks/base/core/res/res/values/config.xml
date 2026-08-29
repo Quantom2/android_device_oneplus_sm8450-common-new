@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+
+<resources>
+    <!-- The scale factor to be applied at each vibration intensity level supported by the device,
+         defined by a positive float value.
+         The default framework scaling will be applied if this is not set, based on the user and the
+         default scales for each usage.
+         The number of entries here must be the device supported scale levels for LOW/MEDIUM/HIGH.
+    -->
+    <string-array name="config_vibrationIntensityScaleFactors" translatable="false">
+        <item>0.25</item> <!-- Vibrator.VIBRATION_INTENSITY_LOW -->
+        <item>0.42</item> <!-- Vibrator.VIBRATION_INTENSITY_MEDIUM -->
+        <item>0.75</item> <!-- Vibrator.VIBRATION_INTENSITY_HIGH -->
+    </string-array>
+
+    <!-- The scale factor to be applied for external vibrations only (i.e. audio-coupled haptics),
+         defined by a positive float value.
+         The values from config_vibrationIntensityScaleFactors will be used if this is not set.
+         The number of entries here must be the device supported scale levels for LOW/MEDIUM/HIGH.
+    -->
+    <string-array name="config_externalVibrationIntensityScaleFactors" translatable="false">
+        <item>0.25</item> <!-- Vibrator.VIBRATION_INTENSITY_LOW -->
+        <item>0.42</item> <!-- Vibrator.VIBRATION_INTENSITY_MEDIUM -->
+        <item>0.75</item> <!-- Vibrator.VIBRATION_INTENSITY_HIGH -->
+    </string-array>
+</resources>
