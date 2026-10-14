@@ -438,6 +438,9 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
         <!-- Bluetooth Audio HAL -->
         <xi:include href="/vendor/etc/bluetooth_audio_policy_configuration_7_0.xml"/>
+
+        <!-- Bluetooth Audio HAL (software A2DP, e.g. LHDC) -->
+        <xi:include href="/vendor/etc/bluetooth_qti_audio_policy_configuration.xml"/>
     </modules>
     <!-- End of Modules section -->
 
