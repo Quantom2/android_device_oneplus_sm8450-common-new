@@ -124,6 +124,8 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('vendor.oplus.hardware.olc2-V1-ndk_platform.so', 'vendor.oplus.hardware.olc2-V1-ndk.so'),
     'odm/bin/hw/vendor.oplus.hardware.biometrics.fingerprintpay@1.0-service': blob_fixup()
         .replace_needed('vendor.oplus.hardware.biometrics.fingerprintpay-V1-ndk_platform.so', 'vendor.oplus.hardware.biometrics.fingerprintpay-V1-ndk.so'),
+    'odm/etc/izat.conf': blob_fixup()
+        .regex_replace(r'(?m)(^PROCESS_NAME=lowi-server\r?\n(?:(?!PROCESS_NAME=).*\n)*?PROCESS_STATE=)DISABLED(?=\r?$)', r'\1ENABLED'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
