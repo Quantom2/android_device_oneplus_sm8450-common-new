@@ -17,31 +17,54 @@ using android::init::InitPropertySet;
 
 /*
  * Only for read-only properties. Properties that can be wrote to more
- * than once should be set in a typical init script (e.g. init.oplus.hw.rc)
+ * than once should be set in a typical init script (e.g. init.oplus.rc)
  * after the original property has been set.
  */
 void vendor_process_bootenv() {
     auto hw_region_id = std::stoi(GetProperty("ro.boot.hw_region_id", "0"));
-    auto prjname = std::stoi(GetProperty("ro.boot.prjname", "0"));
+    auto prjname = std::stoi(GetProperty("ro.boot.prjname", "0"), nullptr, 16); // Use hex base to allow non-decimal prjnums
 
-    switch (hw_region_id) {
-        case 0: // aston IN
-            InitPropertySet("ro.boot.hardware.revision", "IN");
+    switch (prjname) {
+        // Ovaltine
+        case 0x21841: // ovaltine CN
+            InitPropertySet("ro.boot.hardware.revision", "CN");
             break;
-        case 21:
-            if (prjname == 22811 || prjname == 23801) { // aston/salami CN
-                InitPropertySet("ro.boot.hardware.revision", "CN");
-            } else if (prjname == 22861) { // salami IN
-                InitPropertySet("ro.boot.hardware.revision", "IN");
+        case 0x21842: // ovaltine IN / EEA / NA
+            switch (hw_region_id) {
+                case 1:
+                    InitPropertySet("ro.boot.hardware.revision", "IN");
+                    break;
+                case 2:
+                    InitPropertySet("ro.boot.hardware.revision", "EU");
+                    break;
+                case 3:
+                    InitPropertySet("ro.boot.hardware.revision", "NA");
+                    break;
+                default:
+                    LOG(ERROR) << "Unexpected Ovaltine region: " << hw_region_id;
+                    break;
             }
             break;
-        case 22: // aston/salami EU
+
+        // Senna
+        case 0x22623: // senna_jr
+        case 0x22624: // senna (150w)
+        case 0x22625: // senna (240w)
+            InitPropertySet("ro.boot.hardware.revision", "CN");
+            break;
+        case 0x226B2: // senna (240w) Global
             InitPropertySet("ro.boot.hardware.revision", "EU");
             break;
-        case 23: // aston/salami NA
-            InitPropertySet("ro.boot.hardware.revision", "NA");
+
+        // Udon
+        case 0x22803: // udon CN
+            InitPropertySet("ro.boot.hardware.revision", "CN");
             break;
+        case 0x22881: // udon IN
+            InitPropertySet("ro.boot.hardware.revision", "IN");
+            break;
+
         default:
-            LOG(ERROR) << "Unexpected region ID: " << hw_region_id;
+            LOG(ERROR) << "Unexpected prjname: " << prjname;
     }
 }
