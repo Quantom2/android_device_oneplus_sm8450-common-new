@@ -64,6 +64,7 @@ persist.vendor.qcom.bluetooth.aptxadaptiver2_1_support=true
 ro.bluetooth.a2dp_offload.supported=true
 
 # Camera
+ro.camera.enableCamera1MaxZsl=1
 vendor.camera.aux.packageexcludelist=org.telegram.messenger,org.thunderdog.challegram,us.zoom.videomeetings
 
 # Chipset
@@ -152,7 +153,7 @@ debug.stagefright.c2inputsurface=-1
 vendor.media.omx=0
 
 # Netflix
-ro.netflix.bsp_rev=Q8550-36432-1
+ro.netflix.bsp_rev=Q8450-34634-1
 
 # Perf
 ro.vendor.extension_library=libqti-perfd-client.so
