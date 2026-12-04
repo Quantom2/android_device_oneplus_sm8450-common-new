@@ -802,10 +802,13 @@ vendor/lib64/libskewknob.so
 
 # Power-off alarm
 vendor/bin/hw/vendor.qti.hardware.alarm@1.0-service
-vendor/bin/power_off_alarm
 vendor/etc/init/vendor.qti.hardware.alarm@1.0-service.rc
 vendor/lib64/hw/vendor.qti.hardware.alarm@1.0-impl.so
 vendor/lib64/vendor.qti.hardware.alarm@1.0.so
+
+# Power-off alarm (userspace) - from ingot-user 14 UKQ1.240227.165 165 release-keys
+system_ext/app/PowerOffAlarm/PowerOffAlarm.apk|ddd58a89dc5c7e2826a7ce92af09e1d7b286016e
+vendor/bin/power_off_alarm|55e69a38d9f52dcee58001a4913cd3f7dd9ea936
 
 # QCC
 system_ext/app/QCC/QCC.apk
