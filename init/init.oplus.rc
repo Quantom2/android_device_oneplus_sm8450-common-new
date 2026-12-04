@@ -3,22 +3,11 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-import /odm/etc/init/hw/init.explorer.rc
 import /odm/etc/init/hw/init.oplus.display.rc
 
 on fs
     # Update touchpanel firmware in case we ship newer firmware in /odm
     write /proc/touchpanel/tp_fw_update 0
-
-on post-fs-data
-    # ADSP ramdump
-    mkdir /data/vendor/mmdump 0777 system system
-    chmod 0777 /data/vendor/mmdump
-    mkdir /data/vendor/mmdump/adsp 0777 system system
-    chmod 0777 /data/vendor/mmdump/adsp
-
-    # Enable WLAN SSR
-    write /sys/kernel/cnss/recovery 1
 
 on early-boot
     # SSR
