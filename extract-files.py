@@ -60,15 +60,36 @@ blob_fixups: blob_fixups_user_type = {
         'odm/bin/touchDaemon',
         'odm/bin/hw/vendor.oplus.hardware.biometrics.fingerprint@2.1-service_uff',
         'vendor/lib64/libdpps.so',
-        'vendor/lib64/libsnapdragoncolor-manager.so'
+        'vendor/lib64/liblearningmodule.so',
+        'vendor/lib64/libsnapdragoncolor-manager.so',
     ): blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
     'odm/bin/hw/vendor.oplus.hardware.biometrics.fingerprint@2.1-service_uff': blob_fixup()
         .add_needed('libshims_aidl_fingerprint_v2.oplus.so'),
     'odm/bin/hw/vendor.oplus.hardware.charger-V11-service': blob_fixup()
+        .replace_needed('vendor.oplus.hardware.charger-V11-ndk_platform.so', 'vendor.oplus.hardware.charger-V11-ndk.so')
+        .replace_needed('vendor.oplus.hardware.osense.client-V1-ndk_platform.so', 'vendor.oplus.hardware.osense.client-V1-ndk.so')
         .add_needed('libbase_shim.so'),
-    'odm/etc/init/init.network.rc': blob_fixup()
-        .regex_replace(r'/\* (Huo\.Chen@SYSTEM\.RF, 2024/09/06, Add for ICC) \*/', r'# \1'),
+    (
+        'odm/bin/commcenterd',
+        'odm/lib64/libdmtp.so',
+        'odm/lib64/libdmtpclient.so',
+    ): blob_fixup()
+        .replace_needed('vendor.oplus.hardware.communicationcenter-V2-ndk_platform.so', 'vendor.oplus.hardware.communicationcenter-V2-ndk.so'),
+    'vendor/lib64/libqcrilNr.so': blob_fixup()
+        .replace_needed('vendor.oplus.hardware.appradioaidl-V1-ndk_platform.so', 'vendor.oplus.hardware.appradioaidl-V1-ndk.so')
+        .replace_needed('vendor.oplus.hardware.communicationcenter-V1-ndk_platform.so', 'vendor.oplus.hardware.communicationcenter-V2-ndk.so')
+        .replace_needed('vendor.oplus.hardware.ims-V1-ndk_platform.so', 'vendor.oplus.hardware.ims-V1-ndk.so')
+        .replace_needed('vendor.oplus.hardware.radio-V2-ndk_platform.so', 'vendor.oplus.hardware.radio-V2-ndk.so'),
+    (
+        'vendor/etc/media_cape/video_system_specs.json',
+        'vendor/etc/media_taro/video_system_specs.json',
+        'vendor/etc/media_ukee/video_system_specs.json',
+    ): blob_fixup()
+        .regex_replace(
+            '"max_retry_alloc_output_timeout": 10000,',
+            '"max_retry_alloc_output_timeout": 0,',
+        ),
     'product/etc/sysconfig/com.android.hotwordenrollment.common.util.xml': blob_fixup()
         .regex_replace('/my_product', '/product'),
     'system/framework/WfdCommon.jar': blob_fixup()
@@ -79,18 +100,34 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('android.media.audio.common.types-V4-cpp.so', 'android.media.audio.common.types-V5-cpp.so'),
     'system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2-halimpl.so': blob_fixup()
         .replace_needed('libprotobuf-cpp-full.so', 'libprotobuf-cpp-full-21.7.so'),
-    'vendor/bin/hw/android.hardware.contexthub-service.qmi': blob_fixup()
-        .replace_needed('libbase.so', 'libbase-v33.so'),
+    ('vendor/bin/hw/android.hardware.gnss-aidl-service-qti', 'vendor/lib64/hw/android.hardware.gnss-aidl-impl-qti.so'): blob_fixup()
+        .replace_needed('android.hardware.gnss-V1-ndk_platform.so', 'android.hardware.gnss-V1-ndk.so'),
     ('vendor/bin/hw/android.hardware.security.keymint-service-qti', 'vendor/lib64/libqtikeymint.so'): blob_fixup()
-        .add_needed('android.hardware.security.rkp-V3-ndk.so'),
-    'vendor/etc/media_codecs_kalama.xml': blob_fixup()
+        .replace_needed('android.hardware.security.keymint-V1-ndk_platform.so', 'android.hardware.security.keymint-V1-ndk.so')
+        .replace_needed('android.hardware.security.secureclock-V1-ndk_platform.so', 'android.hardware.security.secureclock-V1-ndk.so')
+        .replace_needed('android.hardware.security.sharedsecret-V1-ndk_platform.so', 'android.hardware.security.sharedsecret-V1-ndk.so')
+        .add_needed('android.hardware.security.rkp-V1-ndk.so'),
+    (
+        'vendor/etc/media_codecs_cape.xml',
+        'vendor/etc/media_codecs_taro.xml',
+        'vendor/etc/media_codecs_ukee.xml',
+    ): blob_fixup()
         .regex_replace('.*media_codecs_(google_audio|google_c2|google_telephony|google_video|vendor_audio).*\n', ''),
-    'vendor/etc/seccomp_policy/qwesd@2.0.policy': blob_fixup()
-        .add_line_if_missing('pipe2: 1'),
     'vendor/lib64/libqcodec2_core.so': blob_fixup()
         .add_needed('libcodec2_shim.so'),
     'vendor/lib64/vendor.libdpmframework.so': blob_fixup()
         .add_needed('libhidlbase_shim.so'),
+    'odm/lib64/libosenseaidlhalclient.so': blob_fixup()
+        .replace_needed('vendor.oplus.hardware.osense.client-V1-ndk_platform.so', 'vendor.oplus.hardware.osense.client-V1-ndk.so'),
+    ('odm/lib64/libqti-radio-service.so', 'odm/lib64/libradio-service.so', 'odm/lib64/libsubsys-service.so'): blob_fixup()
+        .replace_needed('vendor.oplus.hardware.subsys-V5-ndk_platform.so', 'vendor.oplus.hardware.subsys-V5-ndk.so')
+        .replace_needed('vendor.oplus.hardware.subsys_radio-V9-ndk_platform.so', 'vendor.oplus.hardware.subsys_radio-V9-ndk.so'),
+    'odm/lib64/libsecurity_event_dcs_vnd.so': blob_fixup()
+        .replace_needed('vendor.oplus.hardware.commondcs-V1-ndk_platform.so', 'vendor.oplus.hardware.commondcs-V1-ndk.so'),
+    ('odm/lib64/libGaiaClient_vnd.so', 'odm/lib64/libolc_vnd.so'): blob_fixup()
+        .replace_needed('vendor.oplus.hardware.olc2-V1-ndk_platform.so', 'vendor.oplus.hardware.olc2-V1-ndk.so'),
+    'odm/bin/hw/vendor.oplus.hardware.biometrics.fingerprintpay@1.0-service': blob_fixup()
+        .replace_needed('vendor.oplus.hardware.biometrics.fingerprintpay-V1-ndk_platform.so', 'vendor.oplus.hardware.biometrics.fingerprintpay-V1-ndk.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
