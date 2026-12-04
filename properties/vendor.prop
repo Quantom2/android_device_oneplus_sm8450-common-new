@@ -2,12 +2,9 @@
 aaudio.hw_burst_min_usec=2000
 aaudio.mmap_exclusive_policy=2
 aaudio.mmap_policy=2
-audio.deep_buffer.media=true
-audio.offload.video=true
 audio.sys.offload.pstimeout.secs=3
 audio.sys.noisy.broadcast.delay=600
 persist.vendor.audio.spf_restart=true
-ro.af.client_heap_size_kbyte=7168
 ro.audio.flinger_standbytime_ms=2000
 vendor.audio_hal.period_size=192
 vendor.audio.adm.buffering.ms=2
