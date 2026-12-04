@@ -79,8 +79,30 @@ sh_binary {
 }
 
 sh_binary {
-    name: "init.kernel.post_boot-kalama.sh",
-    src: "init.kernel.post_boot-kalama.sh",
+    name: "init.kernel.post_boot-taro",
+    src: "init.kernel.post_boot-taro.sh",
+    filename: "init.kernel.post_boot-taro.sh",
+    vendor: true,
+}
+
+sh_binary {
+    name: "init.kernel.post_boot-cape",
+    src: "init.kernel.post_boot-cape.sh",
+    filename: "init.kernel.post_boot-cape.sh",
+    vendor: true,
+}
+
+sh_binary {
+    name: "init.qti.kernel",
+    src: "init.qti.kernel.sh",
+    filename: "init.qti.kernel.sh",
+    vendor: true,
+}
+
+sh_binary {
+    name: "init.qti.write",
+    src: "init.qti.write.sh",
+    filename: "init.qti.write.sh",
     vendor: true,
 }
 
@@ -93,5 +115,12 @@ sh_binary {
 sh_binary {
     name: "init.qcom.sh",
     src: "init.qcom.sh",
+    vendor: true,
+}
+
+sh_binary {
+    name: "vendor_modprobe",
+    src: "vendor_modprobe.sh",
+    filename: "vendor_modprobe.sh",
     vendor: true,
 }

@@ -180,17 +180,21 @@ PRODUCT_PACKAGES += \
     fstab.default \
     fstab.default.vendor_ramdisk \
     init.class_main.sh \
+    init.kernel.post_boot-taro \
+    init.kernel.post_boot-cape \
     init.kernel.post_boot.sh \
-    init.kernel.post_boot-kalama.sh \
     init.oplus.rc \
     init.qcom.early_boot.sh \
     init.qcom.rc \
     init.qcom.recovery.rc \
     init.qcom.sh \
+    init.qti.kernel \
     init.qti.kernel.rc \
+    init.qti.write \
     init.target.rc \
     ueventd.oplus.rc \
-    ueventd.qcom.rc
+    ueventd.qcom.rc \
+    vendor_modprobe
 
 $(call soong_config_set,libinit,vendor_init_lib,//$(LOCAL_PATH):libinit_oplus)
 
