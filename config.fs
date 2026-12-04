@@ -25,44 +25,8 @@ value:2908
 [AID_VENDOR_QTR]
 value:2909
 
-[AID_VENDOR_NXP_STRONGBOX]
-value:2910
-
-[AID_VENDOR_NXP_WEAVER]
-value:2911
-
-[AID_VENDOR_SSGTZD]
-value:2912
-
-[AID_VENDOR_THALES_STRONGBOX]
-value:2913
-
-[AID_VENDOR_THALES_WEAVER]
+[AID_VENDOR_QCC]
 value:2914
-
-[vendor/bin/hw/android.hardware.security.keymint-service.strongbox-thales]
-mode: 0755
-user: AID_VENDOR_THALES_STRONGBOX
-group: AID_SYSTEM
-caps: SYS_ADMIN SYS_NICE
-
-[vendor/bin/hw/android.hardware.weaver@1.0-service-thales]
-mode: 0755
-user: AID_VENDOR_THALES_WEAVER
-group: AID_SYSTEM
-caps: SYS_ADMIN SYS_NICE
-
-[vendor/bin/hw/android.hardware.security.keymint-service.strongbox]
-mode: 0755
-user: AID_VENDOR_NXP_STRONGBOX
-group: AID_SYSTEM
-caps: SYS_ADMIN SYS_NICE
-
-[vendor/bin/hw/android.hardware.weaver@1.0-service]
-mode: 0755
-user: AID_VENDOR_NXP_WEAVER
-group: AID_SYSTEM
-caps: SYS_ADMIN SYS_NICE
 
 [vendor/bin/wcnss_filter]
 mode: 0755
