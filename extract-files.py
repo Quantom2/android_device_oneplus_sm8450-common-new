@@ -20,7 +20,6 @@ from extract_utils.main import (
 namespace_imports = [
     'device/oneplus/sm8450-common',
     'hardware/oplus',
-    'hardware/pixelworks/interfaces',
     'hardware/qcom-caf/sm8450',
     'hardware/qcom-caf/wlan',
     'vendor/qcom/opensource/commonsys/display',
@@ -41,8 +40,6 @@ lib_fixups: lib_fixups_user_type = {
         'libQnnHtp',
         'libQnnHtpPrepare',
         'libQnnHtpV73Stub',
-        'libpwirisfeature',
-        'libpwirishalwrapper',
         'vendor.qti.diaghal@1.0',
         'vendor.qti.hardware.dpmservice@1.0',
         'vendor.qti.hardware.qccsyshal@1.0',

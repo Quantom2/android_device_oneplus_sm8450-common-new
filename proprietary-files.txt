@@ -399,12 +399,6 @@ vendor/lib64/libsnapdragoncolor-manager.so
 vendor/lib64/libsnapdragoncolor-qdcm.so
 vendor/lib64/vendor.qti.hardware.qdutils_disp@1.0.so
 
-# Display (Pixelworks)
-vendor/lib64/libpwirisfeature.so;MODULE_SUFFIX=_vendor
-vendor/lib64/libpwirisfeaturehal.so
-vendor/lib64/libpwirishal.so
-vendor/lib64/libpwirishalwrapper.so;MODULE_SUFFIX=_vendor
-
 # Display (SDM)
 vendor/etc/display/DPU660.xml
 vendor/etc/display/DPU670.xml
@@ -488,11 +482,6 @@ vendor/lib64/vendor.qti.hardware.dsp@1.0.so
 # ESE
 odm/lib64/vendor.qti.esepowermanager@1.0.so
 odm/lib64/vendor.qti.esepowermanager@1.1.so
-
-# eSIM
-odm/bin/hw/vendor.oplus.hardware.esim@1.0-service
-odm/etc/init/esim@1.0-service.rc
-odm/etc/vintf/manifest/manifest_oplus_esim.xml
 
 # EVA
 vendor/etc/eva/facedetection/model3.dat
@@ -959,11 +948,6 @@ odm/lib64/libGaiaClient_vnd.so
 
 # OPLUS OSense
 odm/lib64/libosenseaidlhalclient.so
-
-# OPLUS Project
-odm/bin/hw/vendor.oplus.hardware.stability.oplus_project-V1-service
-odm/etc/init/vendor.oplus.hardware.stability.oplus_project-V1-service.rc
-odm/etc/vintf/manifest/manifest_oplus_stability_project_aidl.xml
 
 # PD
 vendor/bin/pd-mapper
